@@ -1,10 +1,10 @@
 # 🚀 Flutter Layout Demo
 
-Um projeto demonstrativo dos conceitos fundamentais de layout em Flutter, focado em **Padding**, **Container**, **BorderRadius** e **Tipografia**.
+Um projeto demonstrativo dos conceitos fundamentais de layout em Flutter, focado em **Padding**, **Container**, **BorderRadius**, **Tipografia**, **ThemeData** e **ColorScheme**.
 
 ## 📋 Sobre o Projeto
 
-Este projeto foi criado para demonstrar de forma prática e visual os conceitos essenciais de layout em Flutter. Cada seção da interface ilustra diferentes aspectos de design responsivo e organização visual.
+Este projeto foi criado para demonstrar de forma prática e visual os conceitos essenciais de layout em Flutter. Cada seção da interface ilustra diferentes aspectos de design responsivo, organização visual e sistema de temas consistentes.
 
 ## 🎯 Conceitos Demonstrados
 
@@ -31,6 +31,20 @@ Este projeto foi criado para demonstrar de forma prática e visual os conceitos 
 - Sistema de estilos de texto consistente
 - Hierarquia visual clara
 - Legibilidade aprimorada
+
+### 5. **ThemeData (Sistema de Temas)**
+
+- Configuração centralizada de estilos
+- Consistência visual em toda a aplicação
+- Suporte a temas claro e escuro
+- Facilita manutenção e alterações
+
+### 6. **ColorScheme (Organização de Cores)**
+
+- Sistema hierárquico de cores
+- Garante contraste adequado
+- Facilita adaptação a diferentes temas
+- Segue diretrizes do Material Design
 
 ## 🚀 Como Executar
 
@@ -62,6 +76,7 @@ Este projeto foi criado para demonstrar de forma prática e visual os conceitos 
    ```
 
 4. **Para web (opcional)**
+
    ```bash
    flutter run -d chrome
    ```
@@ -73,12 +88,13 @@ Este projeto foi criado para demonstrar de forma prática e visual os conceitos 
 - **Layout Complexo**: Demonstração de Row, Column e Expanded
 - **Botão de Ação**: Feedback visual com SnackBar
 - **Scroll Suave**: Navegação fluida pelo conteúdo
+- **Sistema de Temas**: Cores e estilos organizados sistematicamente
 
 ## 🎨 Estrutura do Layout
 
 ### Cabeçalho Principal
 
-- Container com gradiente linear azul-índigo
+- Container com gradiente linear usando cores do tema
 - Padding interno de 24px
 - BorderRadius de 20px
 - BoxShadow para profundidade
@@ -88,6 +104,7 @@ Este projeto foi criado para demonstrar de forma prática e visual os conceitos 
 - 2 colunas responsivas
 - Espaçamento consistente entre elementos
 - Cards com decoração personalizada
+- Cores baseadas no ColorScheme
 
 ### Exemplo de Layout Complexo
 
@@ -95,13 +112,14 @@ Este projeto foi criado para demonstrar de forma prática e visual os conceitos 
 - Column para layout vertical
 - Expanded para ocupar espaço disponível
 - SizedBox para espaçamento controlado
+- Cores e estilos do tema aplicados
 
 ### Botão de Ação
 
-- Gradiente linear
+- Gradiente linear usando cores do tema
 - BorderRadius circular
 - Efeitos de toque com InkWell
-- Feedback visual com SnackBar
+- Feedback visual com SnackBar temático
 
 ## 📚 Documentação
 
@@ -117,6 +135,7 @@ O arquivo `lib/main.dart` contém comentários detalhados explicando:
 - O propósito de cada widget
 - Como os conceitos são aplicados
 - Boas práticas de implementação
+- Configuração de temas e cores
 
 ## 💡 Dicas de Implementação
 
@@ -141,16 +160,40 @@ bodyMedium: 14px       // Texto secundário
 
 ```dart
 decoration: BoxDecoration(
-  color: Colors.white,
+  color: colorScheme.surface,
   borderRadius: BorderRadius.circular(16.0),
   boxShadow: [
     BoxShadow(
-      color: Colors.grey.withValues(alpha: 0.1),
+      color: colorScheme.shadow.withValues(alpha: 0.1),
       blurRadius: 8,
       offset: const Offset(0, 2),
     ),
   ],
 )
+```
+
+### Uso do ColorScheme
+
+```dart
+// Sempre acesse as cores através do tema
+final colorScheme = Theme.of(context).colorScheme;
+
+// Use as cores apropriadas para cada contexto
+primary: colorScheme.primary,           // Cor principal
+surface: colorScheme.surface,           // Superfícies
+onSurface: colorScheme.onSurface,       // Texto sobre superfície
+outline: colorScheme.outline,           // Bordas
+shadow: colorScheme.shadow,             // Sombras
+```
+
+### Configuração de Temas
+
+```dart
+// Configure temas específicos para componentes
+appBarTheme: const AppBarTheme(...),
+cardTheme: CardTheme(...),
+elevatedButtonTheme: ElevatedButtonThemeData(...),
+inputDecorationTheme: InputDecorationTheme(...),
 ```
 
 ## 🎓 Próximos Passos
@@ -160,6 +203,8 @@ decoration: BoxDecoration(
 3. **Adicione** novos conceitos de layout
 4. **Implemente** animações
 5. **Teste** em diferentes dispositivos
+6. **Crie** temas personalizados
+7. **Implemente** modo escuro
 
 ## 📖 Recursos Adicionais
 
@@ -167,6 +212,9 @@ decoration: BoxDecoration(
 - [Widgets de Layout](https://flutter.dev/docs/development/ui/widgets/layout)
 - [BoxDecoration](https://api.flutter.dev/flutter/painting/BoxDecoration-class.html)
 - [EdgeInsets](https://api.flutter.dev/flutter/painting/EdgeInsets-class.html)
+- [ThemeData](https://api.flutter.dev/flutter/material/ThemeData-class.html)
+- [ColorScheme](https://api.flutter.dev/flutter/material/ColorScheme-class.html)
+- [Material 3 Design](https://m3.material.io/)
 
 ## 🤝 Contribuição
 
